@@ -1,0 +1,42 @@
+<figure class="chart">
+  <svg [attr.viewBox]="'0 0 ' + width + ' ' + height" role="img" aria-labelledby="chart-title" class="chart__svg">
+    <title id="chart-title">Incassi mensili degli ultimi 12 mesi. I valori sono nella tabella sotto il grafico.</title>
+    @for (t of ticks(); track t) {
+      <line class="chart__grid" [attr.x1]="pad.left" [attr.x2]="width - pad.right" [attr.y1]="y(t)" [attr.y2]="y(t)" />
+      <text class="chart__tick" [attr.x]="pad.left - 8" [attr.y]="y(t) + 4" text-anchor="end">{{ euroShort(t) }}</text>
+    }
+    @for (b of bars(); track b.key; let i = $index) {
+      <g
+        class="chart__bar"
+        [class.chart__bar--current]="b.current"
+        [class.chart__bar--active]="active() === i"
+        (mouseenter)="active.set(i)"
+        (mouseleave)="active.set(null)"
+      >
+        <rect [attr.x]="b.x" [attr.y]="b.y" [attr.width]="b.w" [attr.height]="b.h" rx="3" />
+        <text class="chart__label" [attr.x]="b.cx" [attr.y]="height - 8" text-anchor="middle">{{ b.label }}</text>
+      </g>
+    }
+    @if (active() !== null) {
+      @let b = bars()[active()!];
+      <g class="chart__tooltip" [attr.transform]="'translate(' + b.cx + ',' + (b.y - 8) + ')'">
+        <rect x="-62" y="-30" width="124" height="26" rx="4" />
+        <text y="-12" text-anchor="middle">{{ euroShort(b.revenue) }} · {{ b.orders }} ordini</text>
+      </g>
+    }
+  </svg>
+  <figcaption class="chart__caption">Il mese in corso è evidenziato ed è parziale.</figcaption>
+  <details class="chart__data">
+    <summary>Mostra i dati</summary>
+    <table>
+      <thead>
+        <tr><th scope="col">Mese</th><th scope="col">Ordini</th><th scope="col">Incassi</th></tr>
+      </thead>
+      <tbody>
+        @for (m of months(); track m.key) {
+          <tr><th scope="row">{{ m.label }} {{ m.key.slice(0, 4) }}</th><td>{{ m.orders }}</td><td>{{ euro(m.revenue) }}</td></tr>
+        }
+      </tbody>
+    </table>
+  </details>
+</figure>

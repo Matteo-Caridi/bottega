@@ -1,0 +1,52 @@
+<header class="page-header">
+  <h1>Panoramica</h1>
+  @if (toShip()) {
+    <a class="callout" routerLink="/ordini" [queryParams]="{ stato: 'paid' }">
+      <strong>{{ toShip() }} ordini da spedire</strong>
+      <span>Apri l'elenco</span>
+    </a>
+  }
+</header>
+
+<section aria-labelledby="kpi-title">
+  <h2 id="kpi-title" class="visually-hidden">Indicatori del mese</h2>
+  <ul class="kpis">
+    @for (k of kpis(); track k.label) {
+      <li class="kpi">
+        <span class="kpi__label">{{ k.label }}</span>
+        <span class="kpi__value">{{ k.value }}</span>
+        <span class="kpi__hint">
+          @if (k.change !== null) {
+            <span class="kpi__change" [class.kpi__change--down]="k.change < 0">{{ changeText(k.change) }}</span>
+          }
+          {{ k.hint }}
+        </span>
+      </li>
+    }
+  </ul>
+</section>
+
+<div class="grid">
+  <section class="card card--wide" aria-labelledby="chart-heading">
+    <h2 id="chart-heading" class="card__title">Incassi per mese</h2>
+    <app-revenue-chart [months]="months()" />
+  </section>
+
+  <section class="card" aria-labelledby="top-heading">
+    <h2 id="top-heading" class="card__title">Più venduti</h2>
+    <p class="card__subtitle">Ultimi tre mesi</p>
+    <ol class="top">
+      @for (p of topProducts(); track p.name) {
+        <li class="top__item">
+          <span class="top__name">{{ p.name }}<span class="top__meta">{{ p.category }} · {{ p.quantity }} pezzi</span></span>
+          <span class="top__value">{{ euro(p.revenue) }}</span>
+        </li>
+      }
+    </ol>
+  </section>
+</div>
+
+<section class="recent">
+  <tes-table caption="Ultimi ordini" [columns]="recentColumns" [rows]="recent()" [pageSize]="6" />
+  <a class="recent__all" routerLink="/ordini">Vedi tutti gli ordini</a>
+</section>

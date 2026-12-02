@@ -1,0 +1,29 @@
+<a class="skip" href="#main">Vai al contenuto</a>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span>
+        <strong class="brand__name">Bottega</strong>
+        <span class="brand__shop">Terra &amp; Fuoco · ceramiche</span>
+      </span>
+    </div>
+    <nav class="nav" aria-label="Sezioni">
+      <a class="nav__link" routerLink="/panoramica" routerLinkActive="nav__link--active" ariaCurrentWhenActive="page">Panoramica</a>
+      <a class="nav__link" routerLink="/ordini" routerLinkActive="nav__link--active" ariaCurrentWhenActive="page">
+        Ordini
+        @if (toShip()) {
+          <span class="nav__badge">{{ toShip() }}<span class="visually-hidden"> da spedire</span></span>
+        }
+      </a>
+      <a class="nav__link" routerLink="/clienti" routerLinkActive="nav__link--active" ariaCurrentWhenActive="page">Clienti</a>
+    </nav>
+    <div class="sidebar__footer">
+      <tes-switch label="Tema scuro" [(checked)]="dark" />
+    </div>
+  </aside>
+  <main id="main" class="main" tabindex="-1">
+    <router-outlet />
+  </main>
+</div>
+<tes-toaster />

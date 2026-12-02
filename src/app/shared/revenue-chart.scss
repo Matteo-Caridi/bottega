@@ -1,0 +1,78 @@
+.chart {
+  margin: 0;
+}
+
+.chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-size: 12px;
+}
+
+.chart__grid {
+  stroke: var(--tes-color-border);
+}
+
+.chart__tick,
+.chart__label {
+  fill: var(--tes-color-text-muted);
+}
+
+.chart__bar rect {
+  fill: var(--tes-color-accent-subtle);
+  stroke: var(--tes-color-accent);
+  stroke-width: 1;
+  transition: fill var(--tes-duration-fast);
+}
+
+.chart__bar--current rect,
+.chart__bar--active rect {
+  fill: var(--tes-color-accent);
+}
+
+.chart__tooltip {
+  pointer-events: none;
+
+  rect {
+    fill: var(--tes-color-text);
+  }
+
+  text {
+    fill: var(--tes-color-canvas);
+    font-weight: var(--tes-font-weight-medium);
+  }
+}
+
+.chart__caption {
+  margin-top: var(--tes-space-2);
+  color: var(--tes-color-text-muted);
+  font-size: var(--tes-font-size-sm);
+}
+
+.chart__data {
+  margin-top: var(--tes-space-2);
+  font-size: var(--tes-font-size-sm);
+
+  summary {
+    cursor: pointer;
+    color: var(--tes-color-accent);
+    width: fit-content;
+  }
+
+  table {
+    margin-top: var(--tes-space-2);
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th,
+  td {
+    padding: var(--tes-space-1) var(--tes-space-4) var(--tes-space-1) 0;
+    text-align: start;
+    font-weight: normal;
+  }
+
+  td:last-child {
+    text-align: end;
+  }
+}
