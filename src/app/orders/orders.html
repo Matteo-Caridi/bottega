@@ -1,0 +1,72 @@
+<header class="page-header">
+  <h1>Ordini</h1>
+  <p class="summary" aria-live="polite">{{ summary() }}</p>
+</header>
+
+<form class="filters" role="search" (submit)="$event.preventDefault()">
+  <tes-text-field
+    class="filters__search"
+    label="Cerca"
+    type="search"
+    placeholder="Numero ordine, cliente o città"
+    [value]="search()"
+    (valueChange)="search.set($event); update('q', $event)"
+  />
+  <tes-select label="Stato" [options]="statusOptions" [value]="status()" (valueChange)="update('stato', $event ?? 'tutti')" />
+  <tes-select label="Periodo" [options]="periodOptions" [value]="period()" (valueChange)="update('periodo', $event ?? 'tutto')" />
+</form>
+
+@if (filtered().length) {
+  <div class="list" role="table" aria-label="Ordini" [attr.aria-rowcount]="filtered().length + 1">
+    <div class="row row--head" role="row" aria-rowindex="1">
+      <span role="columnheader">Ordine</span>
+      <span role="columnheader">Data</span>
+      <span role="columnheader">Cliente</span>
+      <span role="columnheader">Stato</span>
+      <span role="columnheader" class="num">Totale</span>
+    </div>
+    <cdk-virtual-scroll-viewport class="viewport" itemSize="52" minBufferPx="520" maxBufferPx="1040" role="rowgroup">
+      <div
+        *cdkVirtualFor="let o of filtered(); let i = index; trackBy: trackById"
+        class="row"
+        role="row"
+        [attr.aria-rowindex]="i + 2"
+      >
+        <span role="cell"><button type="button" class="row__open" (click)="open(o)">{{ o.id }}</button></span>
+        <span role="cell">{{ when(o.date) }}</span>
+        <span role="cell" class="row__customer"><span class="row__name">{{ o.customer.name }}</span><span class="row__city">{{ o.customer.city }}</span></span>
+        <span role="cell"><span class="badge" [attr.data-status]="o.status">{{ label[o.status] }}</span></span>
+        <span role="cell" class="num">{{ euro(o.total) }}</span>
+      </div>
+    </cdk-virtual-scroll-viewport>
+  </div>
+} @else {
+  <div class="empty">
+    <p>Nessun ordine corrisponde ai filtri.</p>
+    <button tes-button (click)="resetFilters()">Mostra tutti gli ordini</button>
+  </div>
+}
+
+@if (selected(); as o) {
+  <tes-dialog [heading]="'Ordine ' + o.id" [(open)]="detailOpen">
+    <dl class="detail">
+      <div><dt>Data</dt><dd>{{ when(o.date) }}</dd></div>
+      <div><dt>Stato</dt><dd><span class="badge" [attr.data-status]="o.status">{{ label[o.status] }}</span></dd></div>
+      <div><dt>Cliente</dt><dd>{{ o.customer.name }}, {{ o.customer.city }}<br /><a [href]="'mailto:' + o.customer.email">{{ o.customer.email }}</a></dd></div>
+    </dl>
+    <table class="lines">
+      <caption class="visually-hidden">Articoli</caption>
+      <thead><tr><th scope="col">Articolo</th><th scope="col" class="num">Qtà</th><th scope="col" class="num">Prezzo</th></tr></thead>
+      <tbody>
+        @for (l of o.lines; track $index) {
+          <tr><td>{{ l.product.name }}</td><td class="num">{{ l.quantity }}</td><td class="num">{{ euro(l.product.price * l.quantity) }}</td></tr>
+        }
+      </tbody>
+      <tfoot><tr><th scope="row" colspan="2">Totale</th><td class="num">{{ euro(o.total) }}</td></tr></tfoot>
+    </table>
+    <button tes-button tesDialogAction (click)="detailOpen.set(false)">Chiudi</button>
+    @if (o.status === 'paid') {
+      <button tes-button tesDialogAction variant="primary" (click)="markShipped(o)">Segna come spedito</button>
+    }
+  </tes-dialog>
+}
