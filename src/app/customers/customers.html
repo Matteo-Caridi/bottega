@@ -1,0 +1,12 @@
+<header class="page-header">
+  <h1>Clienti</h1>
+</header>
+<tes-text-field class="search" label="Cerca cliente" type="search" placeholder="Nome o città" [(value)]="search" />
+<tes-table
+  caption="Clienti"
+  [columns]="columns"
+  [rows]="visible()"
+  [pageSize]="15"
+  [sort]="{ key: 'spent', direction: 'descending' }"
+  emptyText="Nessun cliente con questo nome o città."
+/>
