@@ -140,3 +140,26 @@
     padding: var(--tes-space-4);
   }
 }
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tes-space-2);
+  min-height: 44px;
+  padding: 0 var(--tes-space-3);
+  border: 1px solid var(--tes-color-border);
+  border-radius: 999px;
+  background: var(--tes-color-surface);
+  color: var(--tes-color-text);
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--tes-color-text-muted);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--tes-color-focus);
+    outline-offset: 2px;
+  }
+}

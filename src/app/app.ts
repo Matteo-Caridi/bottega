@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { Switch, Toaster } from 'ngx-tessera';
+import { Toaster } from 'ngx-tessera';
 import { ShopStore } from './data/shop.store';
 
 const THEME_KEY = 'bottega-theme';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Switch, Toaster],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Toaster],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
